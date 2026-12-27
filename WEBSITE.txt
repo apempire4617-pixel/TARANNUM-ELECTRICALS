@@ -1,0 +1,608 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARANNUM ELECTRICALS | Premium Electrical Solutions</title>
+
+<style>
+:root {
+    --gold: #d4af37;
+    --black: #080808;
+    --dark: #151515;
+    --light: #f5f5f5;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #050505;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--gold);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: var(--gold);
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 10px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--gold);
+}
+
+.hero {
+    min-height: 520px;
+    display: flex;
+    align-items: center;
+    padding: 70px 8%;
+    background:
+    linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.45)),
+    url("https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1800&q=80");
+    background-size: cover;
+    background-position: center;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 6vw, 65px);
+    color: var(--gold);
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 13px 25px;
+    background: var(--gold);
+    color: black;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 3px;
+}
+
+.btn:hover {
+    background: white;
+}
+
+section {
+    padding: 65px 7%;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--gold);
+    font-size: 32px;
+    margin-bottom: 35px;
+}
+
+.offer {
+    background: #17130a;
+    text-align: center;
+    border-top: 1px solid var(--gold);
+    border-bottom: 1px solid var(--gold);
+    padding: 25px;
+    color: var(--gold);
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.controls input,
+.controls select {
+    padding: 12px;
+    background: #1b1b1b;
+    color: white;
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background: var(--dark);
+    border: 1px solid #393020;
+    border-radius: 5px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--gold);
+}
+
+.product-card img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background: #222;
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-info h3 {
+    color: var(--gold);
+    margin-bottom: 10px;
+}
+
+.product-info p {
+    color: #ccc;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.price {
+    color: var(--gold);
+    font-size: 19px;
+    font-weight: bold;
+    margin: 12px 0;
+}
+
+.product-info button {
+    margin: 5px 3px 0 0;
+}
+
+.small-btn {
+    padding: 10px 13px;
+    border: 1px solid var(--gold);
+    background: transparent;
+    color: var(--gold);
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+.small-btn:hover {
+    background: var(--gold);
+    color: black;
+}
+
+.cart-box {
+    max-width: 850px;
+    margin: auto;
+    background: var(--dark);
+    padding: 25px;
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    padding: 14px 0;
+    border-bottom: 1px solid #444;
+    flex-wrap: wrap;
+}
+
+.cart-total {
+    text-align: right;
+    color: var(--gold);
+    font-size: 22px;
+    margin: 20px 0;
+}
+
+.about {
+    background: #111;
+    text-align: center;
+}
+
+.about p {
+    max-width: 800px;
+    margin: auto;
+    color: #ccc;
+    line-height: 1.8;
+}
+
+.contact {
+    text-align: center;
+}
+
+.contact p {
+    margin: 15px 0;
+    color: #ddd;
+}
+
+footer {
+    background: #030303;
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid var(--gold);
+    color: #aaa;
+}
+
+footer span {
+    color: var(--gold);
+}
+
+@media(max-width: 650px) {
+    header {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    .hero {
+        min-height: 430px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">TARANNUM ELECTRICALS</div>
+
+    <nav>
+        <a href="#home">HOME</a>
+        <a href="#products">PRODUCTS</a>
+        <a href="#cart">CART</a>
+        <a href="#about">ABOUT</a>
+        <a href="#contact">CONTACT</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>POWERING YOUR WORLD</h1>
+        <p>
+            Welcome to TARANNUM ELECTRICALS.
+            Discover electrical products and solutions
+            for your home, office and industry.
+        </p>
+        <a href="#products" class="btn">EXPLORE PRODUCTS</a>
+    </div>
+</section>
+
+<div class="offer">
+    PREMIUM ELECTRICAL PRODUCTS • QUALITY • TRUST • SERVICE
+</div>
+
+<section id="products">
+    <h2 class="section-title">OUR PRODUCTS</h2>
+
+    <div class="controls">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="Search products..."
+            oninput="showProducts()"
+        >
+
+        <select id="categoryFilter" onchange="showProducts()">
+            <option value="all">All Categories</option>
+            <option value="lighting">Lighting</option>
+            <option value="switches">Switches</option>
+            <option value="cables">Cables</option>
+            <option value="fans">Fans</option>
+            <option value="power">Power</option>
+        </select>
+    </div>
+
+    <div class="products" id="productList">
+
+        <div class="product-card" data-category="lighting">
+            <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=80" alt="LED light">
+            <div class="product-info">
+                <h3>LED LIGHT</h3>
+                <p>Energy-efficient lighting for homes and offices.</p>
+                <div class="price">₹450</div>
+                <button class="btn" onclick="addToCart('LED LIGHT',450)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="switches">
+            <img src="https://images.unsplash.com/photo-1558008258-3256797b43f3?auto=format&fit=crop&w=700&q=80" alt="Electrical switches">
+            <div class="product-info">
+                <h3>MODULAR SWITCHES</h3>
+                <p>Modern electrical switches for your spaces.</p>
+                <div class="price">₹250</div>
+                <button class="btn" onclick="addToCart('MODULAR SWITCHES',250)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="cables">
+            <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=700&q=80" alt="Electrical cables">
+            <div class="product-info">
+                <h3>ELECTRICAL CABLES</h3>
+                <p>Electrical wiring and cable products.</p>
+                <div class="price">₹850</div>
+                <button class="btn" onclick="addToCart('ELECTRICAL CABLES',850)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="fans">
+            <img src="https://images.unsplash.com/photo-1631679706909-1844bbd07221?auto=format&fit=crop&w=700&q=80" alt="Ceiling fan">
+            <div class="product-info">
+                <h3>CEILING FAN</h3>
+                <p>Ceiling fans for home and commercial use.</p>
+                <div class="price">₹2,200</div>
+                <button class="btn" onclick="addToCart('CEILING FAN',2200)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="power">
+            <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=700&q=80" alt="Electrical power equipment">
+            <div class="product-info">
+                <h3>POWER EQUIPMENT</h3>
+                <p>Electrical power equipment and accessories.</p>
+                <div class="price">₹1,500</div>
+                <button class="btn" onclick="addToCart('POWER EQUIPMENT',1500)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="product-card" data-category="lighting">
+            <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=80" alt="Decorative lighting">
+            <div class="product-info">
+                <h3>DECORATIVE LIGHT</h3>
+                <p>Decorative lighting for modern interiors.</p>
+                <div class="price">₹1,200</div>
+                <button class="btn" onclick="addToCart('DECORATIVE LIGHT',1200)">Add to Cart</button>
+            </div>
+        </div>
+
+        <!-- APFC PANEL -->
+        <div class="product-card" data-category="power">
+            <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=700&q=80" alt="Generic industrial electrical equipment image">
+            <div class="product-info">
+                <h3>APFC PANEL</h3>
+                <p><strong>Brand:</strong> TARANNUM ELECTRICALS</p>
+                <p>Automatic Power Factor Correction Panel. Contact us for model specifications and availability.</p>
+                <div class="price">Price: On Model Basis</div>
+                <button class="btn" onclick="enquireAPFC()">ENQUIRE ON WHATSAPP</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section id="cart">
+    <h2 class="section-title">YOUR SHOPPING CART</h2>
+
+    <div class="cart-box">
+        <div id="cartItems">
+            Your cart is empty.
+        </div>
+
+        <div class="cart-total" id="cartTotal">
+            Total: ₹0
+        </div>
+
+        <button class="btn" onclick="checkout()">ORDER ON WHATSAPP</button>
+        <button class="small-btn" onclick="clearCart()">CLEAR CART</button>
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2 class="section-title">ABOUT US</h2>
+    <p>
+        Welcome to TARANNUM ELECTRICALS.
+        We aim to provide electrical products and solutions
+        for residential, commercial and industrial requirements.
+        Contact our team for product information and enquiries.
+    </p>
+</section>
+
+<section class="contact" id="contact">
+    <h2 class="section-title">CONTACT US</h2>
+
+    <p><strong>Business:</strong> TARANNUM ELECTRICALS</p>
+    <p><strong>WhatsApp / Phone:</strong> 8652183786</p>
+
+    <a
+        class="btn"
+        href="https://wa.me/918652183786"
+        target="_blank"
+        rel="noopener"
+    >
+        CHAT WITH US ON WHATSAPP
+    </a>
+</section>
+
+<footer>
+    <p>© 2026 <span>TARANNUM ELECTRICALS</span>. All Rights Reserved.</p>
+    <p>Premium Electrical Solutions</p>
+</footer>
+
+<script>
+const WHATSAPP_NUMBER = "918652183786";
+
+let cart = [];
+
+const products = document.querySelectorAll(".product-card");
+
+function showProducts() {
+    const search = document.getElementById("searchInput").value.toLowerCase();
+    const category = document.getElementById("categoryFilter").value;
+
+    products.forEach(product => {
+        const name = product.innerText.toLowerCase();
+        const productCategory = product.dataset.category;
+
+        const matchesSearch = name.includes(search);
+        const matchesCategory =
+            category === "all" || category === productCategory;
+
+        product.style.display =
+            matchesSearch && matchesCategory ? "block" : "none";
+    });
+}
+
+function addToCart(name, price) {
+    const existing = cart.find(item => item.name === name);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            name: name,
+            price: price,
+            quantity: 1
+        });
+    }
+
+    updateCart();
+    alert(name + " added to cart!");
+}
+
+function updateCart() {
+    const cartItems = document.getElementById("cartItems");
+    const cartTotal = document.getElementById("cartTotal");
+
+    if (cart.length === 0) {
+        cartItems.innerHTML = "Your cart is empty.";
+        cartTotal.innerText = "Total: ₹0";
+        return;
+    }
+
+    let total = 0;
+    cartItems.innerHTML = "";
+
+    cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <span>
+                    <strong>${item.name}</strong><br>
+                    ₹${item.price} × ${item.quantity}
+                </span>
+
+                <span>
+                    ₹${itemTotal}
+                    <button class="small-btn" onclick="changeQuantity(${index},-1)">−</button>
+                    <button class="small-btn" onclick="changeQuantity(${index},1)">+</button>
+                    <button class="small-btn" onclick="removeItem(${index})">Remove</button>
+                </span>
+            </div>
+        `;
+    });
+
+    cartTotal.innerText = "Total: ₹" + total.toLocaleString("en-IN");
+}
+
+function changeQuantity(index, change) {
+    cart[index].quantity += change;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    updateCart();
+}
+
+function removeItem(index) {
+    cart.splice(index, 1);
+    updateCart();
+}
+
+function clearCart() {
+    cart = [];
+    updateCart();
+}
+
+function checkout() {
+    if (cart.length === 0) {
+        alert("Your cart is empty!");
+        return;
+    }
+
+    let message = "Hello TARANNUM ELECTRICALS! I want to order:\n\n";
+    let total = 0;
+
+    cart.forEach(item => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
+        message +=
+            item.name + " - Quantity: " +
+            item.quantity + " - ₹" + itemTotal + "\n";
+    });
+
+    message += "\nTotal: ₹" + total.toLocaleString("en-IN");
+    message += "\n\nPlease confirm availability and order details.";
+
+    const url =
+        "https://wa.me/" + WHATSAPP_NUMBER +
+        "?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
+}
+
+function enquireAPFC() {
+    const message =
+        "Hello TARANNUM ELECTRICALS! I am interested in the APFC PANEL. Please share model details, specifications and price.";
+
+    const url =
+        "https://wa.me/" + WHATSAPP_NUMBER +
+        "?text=" + encodeURIComponent(message);
+
+    window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
